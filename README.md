@@ -4,6 +4,8 @@ An iOS app for Turkish coffee readings, dream interpretation, horoscopes and tar
 
 Built with SwiftUI, SwiftData and StoreKit 2. The app itself is in Turkish. It is made for entertainment.
 
+<img src="docs/screenshot.png" alt="The Falname welcome screen: a golden moon on a starry night sky" width="280">
+
 ## Features
 
 | Tab | What it does |
