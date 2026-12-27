@@ -1,0 +1,120 @@
+{
+  "identifier" : "FALNAME_STOREKIT",
+  "nonRenewingSubscriptions" : [],
+  "products" : [
+    {
+      "displayPrice" : "29.99",
+      "familyShareable" : false,
+      "internalID" : "C0000001",
+      "localizations" : [
+        {
+          "description" : "10 jeton — istediğin falı baktır",
+          "displayName" : "10 Jeton",
+          "locale" : "tr_TR"
+        }
+      ],
+      "productID" : "falname.credits.10",
+      "referenceName" : "10 Jeton",
+      "type" : "Consumable"
+    },
+    {
+      "displayPrice" : "99.99",
+      "familyShareable" : false,
+      "internalID" : "C0000002",
+      "localizations" : [
+        {
+          "description" : "50 jeton — en sık tercih edilen",
+          "displayName" : "50 Jeton",
+          "locale" : "tr_TR"
+        }
+      ],
+      "productID" : "falname.credits.50",
+      "referenceName" : "50 Jeton",
+      "type" : "Consumable"
+    },
+    {
+      "displayPrice" : "169.99",
+      "familyShareable" : false,
+      "internalID" : "C0000003",
+      "localizations" : [
+        {
+          "description" : "100 jeton — en avantajlı paket",
+          "displayName" : "100 Jeton",
+          "locale" : "tr_TR"
+        }
+      ],
+      "productID" : "falname.credits.100",
+      "referenceName" : "100 Jeton",
+      "type" : "Consumable"
+    }
+  ],
+  "settings" : {
+    "_failTransactionsEnabled" : false,
+    "_locale" : "tr_TR",
+    "_storefront" : "TUR",
+    "_storeKitErrors" : []
+  },
+  "subscriptionGroups" : [
+    {
+      "id" : "FALNAME_PREMIUM_GROUP",
+      "localizations" : [],
+      "name" : "Falname Premium",
+      "subscriptions" : [
+        {
+          "adHocOffers" : [],
+          "codeOffers" : [],
+          "displayPrice" : "49.99",
+          "familyShareable" : false,
+          "groupNumber" : 1,
+          "internalID" : "S0000001",
+          "introductoryOffer" : {
+            "internalID" : "I0000001",
+            "paymentMode" : "free",
+            "subscriptionPeriod" : "P3D"
+          },
+          "localizations" : [
+            {
+              "description" : "Sınırsız fal, reklamsız, günlük özel içerik",
+              "displayName" : "Aylık Premium",
+              "locale" : "tr_TR"
+            }
+          ],
+          "productID" : "falname.premium.monthly",
+          "recurringSubscriptionPeriod" : "P1M",
+          "referenceName" : "Aylık Premium",
+          "subscriptionGroupID" : "FALNAME_PREMIUM_GROUP",
+          "type" : "RecurringSubscription"
+        },
+        {
+          "adHocOffers" : [],
+          "codeOffers" : [],
+          "displayPrice" : "359.99",
+          "familyShareable" : false,
+          "groupNumber" : 1,
+          "internalID" : "S0000002",
+          "introductoryOffer" : {
+            "internalID" : "I0000002",
+            "paymentMode" : "free",
+            "subscriptionPeriod" : "P3D"
+          },
+          "localizations" : [
+            {
+              "description" : "Sınırsız fal — yılda %40 tasarruf",
+              "displayName" : "Yıllık Premium",
+              "locale" : "tr_TR"
+            }
+          ],
+          "productID" : "falname.premium.yearly",
+          "recurringSubscriptionPeriod" : "P1Y",
+          "referenceName" : "Yıllık Premium",
+          "subscriptionGroupID" : "FALNAME_PREMIUM_GROUP",
+          "type" : "RecurringSubscription"
+        }
+      ]
+    }
+  ],
+  "version" : {
+    "major" : 4,
+    "minor" : 0
+  }
+}

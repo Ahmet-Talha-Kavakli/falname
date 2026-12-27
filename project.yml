@@ -1,0 +1,78 @@
+name: Falname
+options:
+  bundleIdPrefix: com.falname
+  deploymentTarget:
+    iOS: "26.0"
+  createIntermediateGroups: true
+
+configs:
+  Debug: debug
+  Release: release
+
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    APPINTENTS_DEPLOYMENT_POSTPROCESSING: NO
+    GENERATE_INFOPLIST_FILE: YES
+    CODE_SIGNING_REQUIRED: NO
+    CODE_SIGNING_ALLOWED: NO
+    DEVELOPMENT_TEAM: ""
+    CODE_SIGN_STYLE: Automatic
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    SWIFT_APPROACHABLE_CONCURRENCY: YES
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+
+configFiles:
+  Debug: Config/Base.xcconfig
+  Release: Config/Base.xcconfig
+
+targets:
+  Falname:
+    type: application
+    platform: iOS
+    info:
+      path: Config/Info.plist
+      properties:
+        GEMINI_API_KEY: $(GEMINI_API_KEY)
+    sources:
+      - path: Falname
+      - path: Shared
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.falname.app
+        INFOPLIST_KEY_CFBundleDisplayName: Falname
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+        INFOPLIST_KEY_NSCameraUsageDescription: "Fincan fotoğrafını çekerek kahve falına bakabilmen için kameraya erişim gerekiyor."
+        INFOPLIST_KEY_NSPhotoLibraryUsageDescription: "Fincan fotoğrafını galerinden seçebilmen için fotoğraflara erişim gerekiyor."
+        INFOPLIST_KEY_UISupportedInterfaceOrientations: "UIInterfaceOrientationPortrait"
+        INFOPLIST_KEY_NSSupportsLiveActivities: YES
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+    dependencies:
+      - target: FalnameWidget
+
+  FalnameWidget:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: FalnameWidget
+        excludes:
+          - "Info.plist"
+      - path: Shared
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: NO
+        INFOPLIST_FILE: FalnameWidget/Info.plist
+        PRODUCT_BUNDLE_IDENTIFIER: com.falname.app.widget
+
+schemes:
+  Falname:
+    build:
+      targets:
+        Falname: all
+    run:
+      config: Debug
+      storeKitConfiguration: Falname/Resources/Falname.storekit
+    test:
+      config: Debug

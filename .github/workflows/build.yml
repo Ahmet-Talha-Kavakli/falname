@@ -1,0 +1,35 @@
+name: Build
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: macos-26
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - run: brew install xcodegen
+      - run: xcodegen generate
+      - name: Build for the simulator
+        run: |
+          set -o pipefail
+          xcodebuild build -project Falname.xcodeproj -scheme Falname \
+            -destination 'generic/platform=iOS Simulator' -derivedDataPath build \
+            GEMINI_API_KEY=ci-check CODE_SIGNING_ALLOWED=NO -quiet
+      - name: Check that the key reaches the app
+        run: test "$(plutil -extract GEMINI_API_KEY raw build/Build/Products/Debug-iphonesimulator/Falname.app/Info.plist)" = "ci-check"
+      - name: Launch and take a screenshot
+        run: |
+          ID=$(xcrun simctl list devices available -j | jq -r '[.devices | to_entries[] | select(.key | contains("iOS-26")) | .value[] | select(.name | startswith("iPhone"))][0].udid')
+          xcrun simctl boot "$ID" && xcrun simctl bootstatus "$ID" -b
+          xcrun simctl install "$ID" build/Build/Products/Debug-iphonesimulator/Falname.app
+          xcrun simctl launch "$ID" com.falname.app
+          sleep 12
+          xcrun simctl io "$ID" screenshot screen.png
+      - uses: actions/upload-artifact@v4
+        with:
+          name: screenshot
+          path: screen.png

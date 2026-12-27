@@ -1,0 +1,41 @@
+# Falname — .gitignore
+
+# Secrets — NEVER commit the real key
+Config/Secrets.xcconfig
+
+# Xcode
+*.xcuserstate
+xcuserdata/
+*.xcscmblueprint
+*.xccheckout
+DerivedData/
+build/
+*.moved-aside
+*.hmap
+*.ipa
+*.dSYM.zip
+*.dSYM
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Swift Package Manager
+.swiftpm/
+Package.resolved
+
+# Asset generation scratch (raw AI images + scripts that read the key) — not shipped
+_assets_gen/
+
+# Generated Xcode project (regenerate with `xcodegen generate`)
+Falname.xcodeproj/
+
+# Screenshots scratch
+_s_*.png
+
+# Misc
+*.log
+
+# Written by XcodeGen
+Config/Info.plist
